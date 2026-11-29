@@ -1,7 +1,7 @@
 // I-F5 UI: 4 screws (buttons) -> the pad appears -> "Apply pad" subtracts digit by digit -> plaintext.
 // Everything is a real button; reduced motion decodes instantly. The result lands in a role="status".
 import { padSub, checkerboardDecode } from './cipher.js';
-import { t } from './i18n.js';
+import { t, stationTitle } from './i18n.js';
 import { wait, reduced } from './motion.js';
 
 export function initPanel(els, getState) {
@@ -21,6 +21,7 @@ export function initPanel(els, getState) {
       b.classList.toggle('out', out);
       b.setAttribute('aria-label', t(lang, out ? 'screwOut' : 'screw', { n }));
       b.innerHTML = '<span aria-hidden="true">+</span>';
+      if (n === removed + 1 && n === 1) b.classList.add('loose');
       b.addEventListener('click', async () => {
         if (n !== removed + 1) return; // screws come out in order, like real ones
         removed = n;
@@ -73,7 +74,7 @@ export function initPanel(els, getState) {
   function renderHuman() {
     if (!done) return;
     const { match, lang, path, memory, notes } = getState();
-    const route = match?.confident ? t(lang, 'routeTo', { title: match.title }) : t(lang, 'routeHome');
+    const route = match?.confident ? t(lang, 'routeTo', { title: stationTitle(lang, match) }) : t(lang, 'routeHome');
     human.textContent = t(lang, 'human', { path, route });
     follow.hidden = false;
     followLink.href = match?.confident ? match.path : '/';
@@ -86,5 +87,8 @@ export function initPanel(els, getState) {
   }
 
   renderScrews();
-  return { relabel() { renderScrews(); if (!done) apply.textContent = t(getState().lang, 'apply'); renderHuman(); } };
+  return {
+    /** Shortcut for the curious: all four screws out at once. */
+    openAll() { if (removed < 4) { removed = 4; renderScrews(); revealPad(); } else apply.focus(); },
+    relabel() { renderScrews(); if (!done) apply.textContent = t(getState().lang, 'apply'); renderHuman(); } };
 }

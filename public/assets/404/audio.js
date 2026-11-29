@@ -67,7 +67,7 @@ export function initSound(button, narrateBtn, getState) {
     narrateBtn.addEventListener('click', () => {
       if (narrating) { speechSynthesis.cancel(); return setNarrating(false); }
       const { broadcast, lang } = getState();
-      const text = [...broadcast.header, ...broadcast.cipherGroups.map((g) => g.split('').join(' '))].join('. ');
+      const text = [...broadcast.header, broadcast.spelled.join(' '), ...broadcast.cipherGroups.map((g) => g.split('').join(' '))].join('. ');
       const u = new SpeechSynthesisUtterance(text);
       u.lang = { en: 'en-GB', hi: 'hi-IN', es: 'es-ES' }[lang];
       u.rate = 0.8; u.pitch = 0.6;

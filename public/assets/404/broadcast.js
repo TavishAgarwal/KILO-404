@@ -5,6 +5,23 @@ import { hash, prng, checkerboardEncode, padAdd, makePad, groups, sanitize } fro
 // A minor pentatonic over two octaves (Hz). Each URL picks its own short tune from it.
 const SCALE = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99];
 
+// ICAO/NATO spelling alphabet, as radio operators read call signs. '/' is "STROKE" in radio procedure.
+const NATO = {
+  a: 'ALFA', b: 'BRAVO', c: 'CHARLIE', d: 'DELTA', e: 'ECHO', f: 'FOXTROT', g: 'GOLF', h: 'HOTEL', i: 'INDIA',
+  j: 'JULIETT', k: 'KILO', l: 'LIMA', m: 'MIKE', n: 'NOVEMBER', o: 'OSCAR', p: 'PAPA', q: 'QUEBEC', r: 'ROMEO',
+  s: 'SIERRA', t: 'TANGO', u: 'UNIFORM', v: 'VICTOR', w: 'WHISKEY', x: 'X-RAY', y: 'YANKEE', z: 'ZULU',
+  0: 'ZERO', 1: 'ONE', 2: 'TWO', 3: 'TREE', 4: 'FOWER', 5: 'FIFE', 6: 'SIX', 7: 'SEVEN', 8: 'AIT', 9: 'NINER',
+  '/': 'STROKE', '-': 'DASH', '.': 'DECIMAL',
+};
+
+/** Spell a path the way the station reads it: "/ghost" -> "STROKE GOLF HOTEL OSCAR SIERRA TANGO". */
+export function spellPath(path, max = 24) {
+  const chars = [...String(path).toLowerCase()];
+  const words = chars.slice(0, max).map((c) => NATO[c] ?? 'UNKNOWN');
+  if (chars.length > max) words.push('…');
+  return words;
+}
+
 /** The station's own band, 7.000-7.999 MHz (never the event sample's 40.4). */
 export const freqFor = (seed) => 7 + (seed % 1000) / 1000;
 
@@ -36,6 +53,7 @@ export function buildBroadcast(path, match = null) {
 
   return {
     seed, freq, padId, plaintext, pad, padGroups, cipherGroups, blocks, melody,
+    spelled: spellPath(path),
     header: ['KILO · KILO · KILO', `PAD ${padId.split('').join(' ')}`, `GROUPS ${cipherGroups.length}`],
   };
 }

@@ -10,6 +10,8 @@ const STRINGS = {
     home: 'Home', back: 'Back', all: 'All stations',
     station: 'Station Kilo-Four', offAir: 'Off air',
     receiver: 'Receiver',
+    forListener: 'FOR THE LISTENER AT',
+    rattle: 'Something rattles inside the receiver… (press P)',
     broadcastIntro: 'This station has been broadcasting your missing address since it vanished. The numbers below are your page, in code.',
     broadcastStatus: 'Broadcast received: {n} groups of five digits, in {b} block(s).',
     yourFreq: 'Your page · dead air',
@@ -54,6 +56,8 @@ const STRINGS = {
     home: 'होम', back: 'वापस', all: 'सभी स्टेशन',
     station: 'स्टेशन किलो-फ़ोर', offAir: 'प्रसारण बंद',
     receiver: 'रिसीवर',
+    forListener: 'श्रोता के लिए, पता:',
+    rattle: 'रिसीवर के अंदर कुछ खड़खड़ा रहा है… (P दबाएँ)',
     broadcastIntro: 'जब से आपका पता गायब हुआ, यह स्टेशन उसे प्रसारित कर रहा है। नीचे के अंक आपका पेज हैं, कोड में।',
     broadcastStatus: 'प्रसारण मिला: पाँच अंकों के {n} समूह, {b} ब्लॉक में।',
     yourFreq: 'आपका पेज · मौन',
@@ -98,6 +102,8 @@ const STRINGS = {
     home: 'Inicio', back: 'Atrás', all: 'Todas las estaciones',
     station: 'Estación Kilo-Cuatro', offAir: 'Fuera del aire',
     receiver: 'Receptor',
+    forListener: 'PARA EL OYENTE EN',
+    rattle: 'Algo suena dentro del receptor… (pulsa P)',
     broadcastIntro: 'Esta estación emite tu dirección perdida desde que desapareció. Los números de abajo son tu página, en clave.',
     broadcastStatus: 'Emisión recibida: {n} grupos de cinco cifras, en {b} bloque(s).',
     yourFreq: 'Tu página · silencio',
@@ -135,6 +141,13 @@ const STRINGS = {
     lang: 'Banda lateral',
   },
 };
+
+// Station names per language, keyed by path. Falls back to the page's own <title>.
+const STATIONS = {
+  hi: { '/': 'स्टेशन किलो-फ़ोर', '/schedule': 'कार्यक्रम', '/frequencies': 'फ़्रीक्वेंसी', '/logbook': 'लॉगबुक', '/operator': 'ऑपरेटर', '/blog/2024/hello': 'नमस्ते, श्रोता' },
+  es: { '/': 'Estación Kilo-Cuatro', '/schedule': 'Programación', '/frequencies': 'Frecuencias', '/logbook': 'El cuaderno de bitácora', '/operator': 'El operador', '/blog/2024/hello': 'Hola, oyente' },
+};
+export const stationTitle = (lang, s) => STATIONS[lang]?.[s.path] ?? s.title;
 
 export function pickLang(navLang = 'en', saved = null) {
   if (saved && saved in STRINGS) return saved;

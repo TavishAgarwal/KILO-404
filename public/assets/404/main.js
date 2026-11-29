@@ -5,7 +5,7 @@ import { initDial } from './dial.js';
 import { initSound } from './audio.js';
 import { initPanel } from './panel.js';
 import { initLog } from './log.js';
-import { t, pickLang, LANGS } from './i18n.js';
+import { t, pickLang, LANGS, stationTitle } from './i18n.js';
 import { recordVisit, loadMemory, saveLang, hiddenUnlocked } from './memory.js';
 import { wait } from './motion.js';
 
@@ -38,7 +38,7 @@ function applyLang() {
   for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(lang, el.dataset.i18nLabel));
   $('miss-detail').textContent = t(lang, 'missDetail', { path: state.raw });
   if (state.match?.confident) {
-    $('best-link').textContent = `${state.match.title} (${state.match.path})`;
+    $('best-link').textContent = `${stationTitle(lang, state.match)} (${state.match.path})`;
   }
   const m = state.memory;
   if (m) {
@@ -48,6 +48,11 @@ function applyLang() {
   if (!navigator.onLine) { $('offline').hidden = false; $('offline').textContent = t(lang, 'offline'); }
   $('rx-status').textContent = t(lang, 'broadcastStatus', { n: state.broadcast.cipherGroups.length, b: state.broadcast.blocks.length });
   for (const b of document.querySelectorAll('.langs button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  const call = document.querySelector('.tp-call');
+  if (call) {
+    call.setAttribute('aria-label', t(lang, 'forListener') + ' ' + state.raw);
+    call.querySelector('.tp-label').textContent = t(lang, 'forListener') + ' ';
+  }
 }
 
 function renderLangs(onChange) {
@@ -61,11 +66,19 @@ function renderLangs(onChange) {
   }
 }
 
-async function typeBroadcast(el, broadcast) {
+async function typeBroadcast(el, broadcast, lang) {
   el.innerHTML = '';
   const head = document.createElement('p'); head.className = 'tp-head';
   el.append(head);
   for (const line of broadcast.header) { head.textContent += (head.textContent ? '  /  ' : '') + line; await wait(160); }
+  // The station reads YOUR broken address back, letter by letter, in the radio alphabet.
+  const call = document.createElement('p'); call.className = 'tp-call';
+  call.setAttribute('aria-label', t(lang, 'forListener') + ' ' + state.raw);
+  const label = document.createElement('span'); label.className = 'tp-label'; label.textContent = t(lang, 'forListener') + ' ';
+  const words = document.createElement('span'); words.setAttribute('aria-hidden', 'true');
+  call.append(label, words);
+  el.append(call);
+  for (const w of broadcast.spelled) { words.textContent += (words.textContent ? ' · ' : '') + w; await wait(90); }
   for (const block of broadcast.blocks) {
     const p = document.createElement('p'); p.className = 'tp-block';
     el.append(p);
@@ -128,6 +141,13 @@ async function main() {
     chapter: $('chapter'), fromListener: $('from-listener'),
   }, getState);
 
+  // The secret, made findable: the rattle link and the P key both open the back panel.
+  const openPanel = (e) => { e?.preventDefault(); panel.openAll(); $('panel-title').scrollIntoView({ block: 'start' }); };
+  $('rattle').addEventListener('click', openPanel);
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) openPanel(e);
+  });
+
   // I-F13: sidebands.
   renderLangs((code) => {
     state.lang = code; saveLang(code);
@@ -135,7 +155,7 @@ async function main() {
   });
   applyLang();
 
-  typeBroadcast($('teleprinter'), state.broadcast);
+  typeBroadcast($('teleprinter'), state.broadcast, state.lang);
 
   // I-F10: keep a copy of this page for offline use.
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

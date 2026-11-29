@@ -1,14 +1,14 @@
 // I-F6: station dial. A real role="slider": arrows nudge 5 kHz (Shift: 50), PageUp/PageDown jump
 // stations, Home/End ends, Enter visits the tuned station. Signal strength = similarity to the typo.
 import { pathScore } from './matcher.js';
-import { t } from './i18n.js';
+import { t, stationTitle } from './i18n.js';
 import { reduced } from './motion.js';
 
 const MIN = 7000, MAX = 7999, LOCK = 15, SNAP = 30; // kHz
 
 export function initDial(el, { sitemap, path, yourFreq, lang, hidden, onTune }) {
   const stations = sitemap
-    .map((s) => ({ ...s, khz: Math.round(s.freq * 1000), strength: s.path === '/' ? 0.5 : pathScore(path, s.path) }))
+    .map((s) => ({ ...s, title: stationTitle(lang, s), khz: Math.round(s.freq * 1000), strength: s.path === '/' ? 0.5 : pathScore(path, s.path) }))
     .concat(hidden ? [{ path: '/operator#light', title: t(lang, 'hidden'), khz: MAX, strength: 1, hidden: true }] : []);
   const yours = { khz: Math.round(yourFreq * 1000), title: t(lang, 'yourFreq'), dead: true };
   const best = stations.filter((s) => s.path !== '/').sort((a, b) => b.strength - a.strength)[0];
@@ -51,7 +51,8 @@ export function initDial(el, { sitemap, path, yourFreq, lang, hidden, onTune }) 
     value = Math.max(MIN, Math.min(MAX, Math.round(value)));
     const n = nearest(value);
     const off = Math.abs(n.khz - value);
-    current = off <= LOCK ? n : null;
+    // Sitting exactly on your own frequency is dead air, even if a station is close by.
+    current = off <= LOCK && value !== yours.khz ? n : null;
     const clarity = current ? 1 - off / (LOCK * 2) : 0;
     const level = current ? Math.round(10 * clarity * (0.4 + 0.6 * current.strength)) : Math.round(Math.random() * 2);
     [...meter.children].forEach((b, i) => b.classList.toggle('on', i < level));

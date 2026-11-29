@@ -2,7 +2,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prng, hash, groups, checkerboardEncode, checkerboardDecode, padAdd, padSub, sanitize } from '../public/assets/404/cipher.js';
-import { buildBroadcast } from '../public/assets/404/broadcast.js';
+import { buildBroadcast, spellPath } from '../public/assets/404/broadcast.js';
 
 describe('determinism', () => {
   it('same path -> same hash and prng', () => {
@@ -65,4 +65,10 @@ describe('broadcast', () => {
       assert.ok(f >= 7 && f < 8);
     }
   });
+});
+
+describe('spellPath', () => {
+  it('reads the typo in the radio alphabet', () => assert.deepEqual(spellPath('/ghost'), ['STROKE', 'GOLF', 'HOTEL', 'OSCAR', 'SIERRA', 'TANGO']));
+  it('digits use radio pronunciation', () => assert.deepEqual(spellPath('/9-3'), ['STROKE', 'NINER', 'DASH', 'TREE']));
+  it('long paths are cut with an ellipsis', () => assert.equal(spellPath('/' + 'a'.repeat(40)).at(-1), '…'));
 });
