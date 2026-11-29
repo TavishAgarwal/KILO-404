@@ -45,7 +45,7 @@ function applyLang() {
     $('memory').hidden = false;
     $('memory').textContent = m.prev ? t(lang, 'welcomeBack', { cs: m.callsign, prev: m.prev }) : t(lang, 'listener', { cs: m.callsign });
   }
-  if (!navigator.onLine) { $('offline').hidden = false; $('offline').textContent = t(lang, 'offline'); }
+  if (!navigator.onLine || document.body.dataset.offline) { $('offline').hidden = false; $('offline').textContent = t(lang, 'offline'); }
   $('rx-status').textContent = t(lang, 'broadcastStatus', { n: state.broadcast.cipherGroups.length, b: state.broadcast.blocks.length });
   for (const b of document.querySelectorAll('.langs button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   const call = document.querySelector('.tp-call');
