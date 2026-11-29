@@ -1,0 +1,18 @@
+{
+  "name": "kilo-404",
+  "private": true,
+  "type": "module",
+  "description": "KILO-404: a numbers station that broadcasts your lost page. 404 Hackathon (haX.baby), Haunted world.",
+  "scripts": {
+    "dev": "npm run sitemap && wrangler dev",
+    "sitemap": "node scripts/build-sitemap.mjs",
+    "deploy": "npm run sitemap && wrangler deploy",
+    "db:init": "wrangler d1 migrations apply kilo404 --remote",
+    "test": "node --test test/",
+    "gate": "bash scripts/gate.sh",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  }
+}

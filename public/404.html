@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off air · Station Kilo-Four</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="This page doesn't exist. Station Kilo-Four is broadcasting it anyway.">
+  <meta name="theme-color" content="#12090c">
+  <!-- Absolute URLs only: this page is served at arbitrary nested paths. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%2312090c%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224%22 fill=%22%23ff5c61%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/404/404.css">
+  <link rel="modulepreload" href="/assets/404/main.js">
+</head>
+<body class="k404">
+  <a class="skip" href="/">Skip to Home</a>
+  <header class="topbar">
+    <p class="callsign"><span aria-hidden="true">●</span> <span data-i18n="station">Station Kilo-Four</span> · <span data-i18n="offAir">Off air</span> · HTTP 404</p>
+  </header>
+
+  <main id="main">
+    <!-- I-F2: plain banner. Makes sense with JS disabled. First stops: best match, then Home. -->
+    <section class="banner" aria-labelledby="miss-title">
+      <h1 id="miss-title" data-i18n="title">This page doesn't exist.</h1>
+      <p id="miss-detail">Nothing has ever broadcast at this address. It may have moved, or the link has a typo.</p>
+      <p id="best-match" hidden><span data-i18n="best">Strongest nearby signal:</span> <a id="best-link" href="/">…</a></p>
+      <p id="no-best" hidden data-i18n="noBest">No strong signal nearby. Try Home or the station list.</p>
+      <p class="escape">
+        <a class="btn" href="/" data-i18n="home">Home</a>
+        <button type="button" class="btn" id="back" hidden data-i18n="back">Back</button>
+        <a class="btn ghost" href="/frequencies" data-i18n="all">All stations</a>
+      </p>
+      <p id="memory" class="memory" hidden></p>
+      <p id="offline" class="offline" role="status" hidden></p>
+    </section>
+    <div class="langs" role="group" aria-label="Sideband" data-i18n-label="lang"></div>
+
+    <!-- I-F4 / I-F6 / I-F7: the receiver. -->
+    <section class="receiver" aria-labelledby="rx-title">
+      <div class="faceplate">
+        <div class="rx-head">
+          <h2 id="rx-title" data-i18n="receiver">Receiver</h2>
+          <p class="freq" aria-live="off"><span id="freq">7.000</span> <small>MHz</small></p>
+        </div>
+        <p class="intro" data-i18n="broadcastIntro">This station has been broadcasting your missing address since it vanished.</p>
+        <div class="teleprinter" id="teleprinter" aria-label="Broadcast transcript"></div>
+        <p id="rx-status" class="sr-only" role="status"></p>
+
+        <div class="dial-wrap">
+          <div id="dial" class="dial"></div>
+          <p class="tuned" id="tuned" aria-live="polite"></p>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn small" id="sound" aria-pressed="false" data-i18n="soundOff">Sound: off</button>
+          <button type="button" class="btn small ghost" id="narrate" hidden data-i18n="narrate">Narrate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- I-F5: the back panel and the one-time pad (the secret). -->
+    <section class="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title" data-i18n="panel">Back panel</h2>
+      <p data-i18n="panelHint">Something rattles behind the receiver. Four screws hold the panel.</p>
+      <div class="screws" id="screws"></div>
+      <div id="pad" class="pad" hidden>
+        <p data-i18n="padFound">A one-time pad was taped inside.</p>
+        <div id="pad-grid" class="pad-grid"></div>
+        <button type="button" class="btn" id="apply" data-i18n="apply">Apply pad</button>
+      </div>
+      <div id="decoded" class="decoded" hidden>
+        <h3 data-i18n="decoded">Decoded message</h3>
+        <p class="plaintext" id="plaintext"></p>
+        <p id="human" role="status"></p>
+        <p id="follow" hidden><a class="btn" id="follow-link" href="/" data-i18n="follow">Follow the signal</a></p>
+        <p id="chapter" class="chapter"></p>
+        <p id="from-listener" class="note" hidden></p>
+      </div>
+    </section>
+
+    <!-- I-F8: intercept log, the guestbook of the lost. -->
+    <section class="log" aria-labelledby="log-title">
+      <h2 id="log-title" data-i18n="logTitle">Intercept log</h2>
+      <p data-i18n="logIntro">Other lost signals picked up by this station.</p>
+      <ol id="intercepts" class="intercepts" aria-live="polite"></ol>
+      <form id="leave-note" class="note-form" hidden novalidate>
+        <label for="preset" data-i18n="preset">Message</label>
+        <select id="preset" name="preset"></select>
+        <label for="slot" data-i18n="slot">Your words (optional, 40 characters)</label>
+        <input id="slot" name="slot" maxlength="40" autocomplete="off">
+        <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn" data-i18n="transmit">Transmit</button>
+        <p id="note-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot"><a href="https://github.com/TavishAgarwal/KILO-404" data-i18n="footer">Source, credits &amp; AI disclosure</a></footer>
+  <script type="module" src="/assets/404/main.js"></script>
+</body>
+</html>

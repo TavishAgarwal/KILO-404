@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/",
+    "title": "Station Kilo-Four",
+    "callsign": "K4-HOME",
+    "freq": 7.1
+  },
+  {
+    "path": "/schedule",
+    "title": "Schedule",
+    "callsign": "K4-SKED",
+    "freq": 7.25
+  },
+  {
+    "path": "/frequencies",
+    "title": "Frequencies",
+    "callsign": "K4-FREQ",
+    "freq": 7.4
+  },
+  {
+    "path": "/logbook",
+    "title": "The Logbook",
+    "callsign": "K4-LOG",
+    "freq": 7.55
+  },
+  {
+    "path": "/operator",
+    "title": "The Operator",
+    "callsign": "K4-OPR",
+    "freq": 7.7
+  },
+  {
+    "path": "/blog/2024/hello",
+    "title": "Hello, Listener",
+    "callsign": "K4-BLOG",
+    "freq": 7.85
+  }
+]

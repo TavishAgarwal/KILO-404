@@ -1,0 +1,23 @@
+{
+  // KILO-404. Gate 2 depends on not_found_handling: "404-page".
+  // Any unmatched path is served the nearest public/404.html with HTTP status 404.
+  "name": "kilo-404",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Only the API runs Worker code first; everything else is static.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kilo404",
+      "database_id": "6691e6ab-8483-454a-8f66-dc7f212f4f44",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
