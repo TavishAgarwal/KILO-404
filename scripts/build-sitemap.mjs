@@ -24,4 +24,11 @@ for await (const file of htmlFiles(ROOT)) {
 }
 entries.sort((a, b) => a.freq - b.freq);
 await writeFile(join(ROOT, 'assets/sitemap.json'), JSON.stringify(entries, null, 2) + '\n');
-console.log(`sitemap.json: ${entries.length} stations`);
+// Also inline it into the 404 page (data block, never executed). Escape "<" so no title can close the tag.
+const page = join(ROOT, '404.html');
+const inline = JSON.stringify(entries).replace(/</g, '\\u003c');
+const html = await readFile(page, 'utf8');
+const next = html.replace(/(<script type="application\/json" id="sitemap">)[\s\S]*?(<\/script>)/, (_, a, b) => a + inline + b);
+if (next === html && !html.includes(inline)) throw new Error('404.html: sitemap block not found');
+await writeFile(page, next);
+console.log(`sitemap.json + 404.html: ${entries.length} stations`);

@@ -11,7 +11,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%2312090c%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224%22 fill=%22%23ff5c61%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/404/404.css">
+  <!-- Every module preloaded, so they download in parallel, not as a 3-level chain (test/page.test.js). -->
   <link rel="modulepreload" href="/assets/404/main.js">
+  <link rel="modulepreload" href="/assets/404/audio.js">
+  <link rel="modulepreload" href="/assets/404/broadcast.js">
+  <link rel="modulepreload" href="/assets/404/cipher.js">
+  <link rel="modulepreload" href="/assets/404/dial.js">
+  <link rel="modulepreload" href="/assets/404/i18n.js">
+  <link rel="modulepreload" href="/assets/404/limits.js">
+  <link rel="modulepreload" href="/assets/404/log.js">
+  <link rel="modulepreload" href="/assets/404/matcher.js">
+  <link rel="modulepreload" href="/assets/404/memory.js">
+  <link rel="modulepreload" href="/assets/404/motion.js">
+  <link rel="modulepreload" href="/assets/404/panel.js">
 </head>
 <body class="k404">
   <a class="skip" href="/">Skip to Home</a>
@@ -20,23 +32,26 @@
   </header>
 
   <main id="main">
-    <!-- I-F2: plain banner. Makes sense with JS disabled. First stops: best match, then Home. -->
+    <!-- F2: plain banner. Makes sense with JS disabled. First stops: best match, then Home. -->
     <section class="banner" aria-labelledby="miss-title">
       <h1 id="miss-title" data-i18n="title">This page doesn't exist.</h1>
       <p id="miss-detail">Nothing has ever broadcast at this address. It may have moved, or the link has a typo.</p>
-      <p id="best-match" hidden><span data-i18n="best">Strongest nearby signal:</span> <a id="best-link" href="/">…</a></p>
-      <p id="no-best" hidden data-i18n="noBest">No strong signal nearby. Try Home or the station list.</p>
+      <!-- Space reserved for what the script fills in, so the receiver doesn't jump (layout shift). -->
+      <div class="signal-slot">
+        <p id="best-match" hidden><span data-i18n="best">Strongest nearby signal:</span> <a id="best-link" href="/">…</a></p>
+        <p id="no-best" data-i18n="noBest">No strong signal nearby. Try Home or the station list.</p>
+      </div>
       <p class="escape">
         <a class="btn" href="/" data-i18n="home">Home</a>
         <button type="button" class="btn" id="back" hidden data-i18n="back">Back</button>
         <a class="btn ghost" href="/frequencies" data-i18n="all">All stations</a>
       </p>
-      <p id="memory" class="memory" hidden></p>
+      <p id="memory" class="memory"></p>
       <p id="offline" class="offline" role="status" hidden></p>
     </section>
     <div class="langs" role="group" aria-label="Sideband" data-i18n-label="lang"></div>
 
-    <!-- I-F4 / I-F6 / I-F7: the receiver. -->
+    <!-- F4 / F6 / F7: the receiver. -->
     <section class="receiver" aria-labelledby="rx-title">
       <div class="faceplate">
         <div class="rx-head">
@@ -46,6 +61,7 @@
         <p class="intro" data-i18n="broadcastIntro">This station has been broadcasting your missing address since it vanished.</p>
         <div class="teleprinter" id="teleprinter" aria-label="Broadcast transcript"></div>
         <p id="rx-status" class="sr-only" role="status"></p>
+        <p class="lamp-wrap"><button type="button" id="lamp" class="lamp" hidden><span class="lamp-dot" aria-hidden="true"></span> <span data-i18n="lamp">Incoming transmission · Decode it</span></button></p>
 
         <div class="dial-wrap">
           <div id="dial" class="dial"></div>
@@ -60,7 +76,7 @@
       </div>
     </section>
 
-    <!-- I-F5: the back panel and the one-time pad (the secret). -->
+    <!-- F5: the back panel and the one-time pad (the secret). -->
     <section class="panel" aria-labelledby="panel-title">
       <h2 id="panel-title" data-i18n="panel">Back panel</h2>
       <p data-i18n="panelHint">Something rattles behind the receiver. Four screws hold the panel.</p>
@@ -80,7 +96,7 @@
       </div>
     </section>
 
-    <!-- I-F8: intercept log, the guestbook of the lost. -->
+    <!-- F8: intercept log, the guestbook of the lost. -->
     <section class="log" aria-labelledby="log-title">
       <h2 id="log-title" data-i18n="logTitle">Intercept log</h2>
       <p data-i18n="logIntro">Other lost signals picked up by this station.</p>
@@ -98,6 +114,8 @@
   </main>
 
   <footer class="foot"><a href="https://github.com/TavishAgarwal/KILO-404" data-i18n="footer">Source, credits &amp; AI disclosure</a></footer>
+  <!-- Station list, inlined by scripts/build-sitemap.mjs so the best match needs no extra request. -->
+  <script type="application/json" id="sitemap">[{"path":"/","title":"Station Kilo-Four","callsign":"K4-HOME","freq":7.1},{"path":"/schedule","title":"Schedule","callsign":"K4-SKED","freq":7.25},{"path":"/frequencies","title":"Frequencies","callsign":"K4-FREQ","freq":7.4},{"path":"/logbook","title":"The Logbook","callsign":"K4-LOG","freq":7.55},{"path":"/operator","title":"The Operator","callsign":"K4-OPR","freq":7.7},{"path":"/blog/2024/hello","title":"Hello, Listener","callsign":"K4-BLOG","freq":7.85}]</script>
   <script type="module" src="/assets/404/main.js"></script>
 </body>
 </html>

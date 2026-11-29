@@ -1,4 +1,4 @@
-// I-F5 UI: 4 screws (buttons) -> the pad appears -> "Apply pad" subtracts digit by digit -> plaintext.
+// F5 UI: 4 screws (buttons) -> the pad appears -> "Apply pad" subtracts digit by digit -> plaintext.
 // Everything is a real button; reduced motion decodes instantly. The result lands in a role="status".
 import { padSub, checkerboardDecode } from './cipher.js';
 import { t, stationTitle } from './i18n.js';
@@ -48,7 +48,9 @@ export function initPanel(els, getState) {
     apply.focus();
   }
 
-  apply.addEventListener('click', async () => {
+  apply.addEventListener('click', () => decode());
+
+  async function decode() {
     if (done) return;
     done = true;
     apply.disabled = true;
@@ -69,7 +71,8 @@ export function initPanel(els, getState) {
     apply.textContent = t(lang, 'apply');
     renderHuman();
     (match?.confident ? followLink : decoded).focus?.();
-  });
+    els.onDecoded?.();
+  }
 
   function renderHuman() {
     if (!done) return;
@@ -90,5 +93,7 @@ export function initPanel(els, getState) {
   return {
     /** Shortcut for the curious: all four screws out at once. */
     openAll() { if (removed < 4) { removed = 4; renderScrews(); revealPad(); } else apply.focus(); },
+    decode,
+    isDone: () => done,
     relabel() { renderScrews(); if (!done) apply.textContent = t(getState().lang, 'apply'); renderHuman(); } };
 }

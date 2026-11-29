@@ -7,11 +7,18 @@ import { initPanel } from './panel.js';
 import { initLog } from './log.js';
 import { t, pickLang, LANGS, stationTitle } from './i18n.js';
 import { recordVisit, loadMemory, saveLang, hiddenUnlocked } from './memory.js';
-import { wait } from './motion.js';
+import { wait, reduced } from './motion.js';
+
+const LAMP_DELAY = 6000; // ms after the broadcast ends (0 under reduced motion: wait() is instant)
 
 const $ = (id) => document.getElementById(id);
 
 async function loadSitemap() {
+  // Inlined in the page (instant); the JSON file is the fallback for an old cached copy.
+  try {
+    const inline = JSON.parse(document.getElementById('sitemap')?.textContent || '[]');
+    if (inline.length) return inline;
+  } catch { /* fall through to the network */ }
   try {
     const res = await fetch('/assets/sitemap.json');
     return res.ok ? await res.json() : [];
@@ -87,30 +94,29 @@ async function typeBroadcast(el, broadcast, lang) {
 }
 
 async function main() {
-  // I-F2: explain the miss and offer the exits first.
+  // F2: explain the miss and offer the exits first.
   if (history.length > 1) {
     $('back').hidden = false;
     $('back').addEventListener('click', () => history.back());
   }
   state.memory = recordVisit(state.path);
 
-  // I-F3: best match.
+  // F3: best match.
   state.sitemap = await loadSitemap();
   const matches = bestMatches(state.path, state.sitemap);
   state.match = matches[0] ?? null;
   if (state.match?.confident) {
     $('best-link').href = state.match.path;
     $('best-match').hidden = false;
-  } else {
-    $('no-best').hidden = false;
+    $('no-best').hidden = true;
   }
 
-  // I-F4: the broadcast.
+  // F4: the broadcast.
   state.broadcast = buildBroadcast(state.path, state.match);
   $('freq').textContent = state.broadcast.freq.toFixed(3);
   applyLang();
 
-  // I-F7 sound + I-F6 dial.
+  // F7 sound + F6 dial.
   const sound = initSound($('sound'), $('narrate'), getState);
   let dial;
   const mountDial = () => {
@@ -132,13 +138,14 @@ async function main() {
   };
   mountDial();
 
-  // I-F8 log, I-F5 panel.
+  // F8 log, F5 panel.
   const log = initLog({ list: $('intercepts'), form: $('leave-note'), status: $('note-status'), path: state.path, getLang: () => state.lang });
   state.notes = log.notes;
   const panel = initPanel({
     screws: $('screws'), pad: $('pad'), grid: $('pad-grid'), apply: $('apply'), decoded: $('decoded'),
     plaintext: $('plaintext'), human: $('human'), follow: $('follow'), followLink: $('follow-link'),
     chapter: $('chapter'), fromListener: $('from-listener'),
+    onDecoded: () => { $('lamp').hidden = true; },
   }, getState);
 
   // The secret, made findable: the rattle link and the P key both open the back panel.
@@ -148,16 +155,27 @@ async function main() {
     if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) openPanel(e);
   });
 
-  // I-F13: sidebands.
+  // F13: sidebands.
   renderLangs((code) => {
     state.lang = code; saveLang(code);
     applyLang(); sound.relabel(); panel.relabel(); log.relabel(); mountDial();
   });
   applyLang();
 
-  typeBroadcast($('teleprinter'), state.broadcast, state.lang);
+  // C4: the decode is the payoff, so after the broadcast an in-world lamp offers it in one click.
+  // The screws stay for the curious; reduced motion lights the lamp at once (no waiting game).
+  const lamp = $('lamp');
+  lamp.addEventListener('click', () => {
+    lamp.hidden = true;
+    panel.openAll();
+    $('pad').scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    panel.decode();
+  });
+  typeBroadcast($('teleprinter'), state.broadcast, state.lang)
+    .then(() => wait(LAMP_DELAY))
+    .then(() => { if (!panel.isDone()) lamp.hidden = false; });
 
-  // I-F10: keep a copy of this page for offline use.
+  // F10: keep a copy of this page for offline use.
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 

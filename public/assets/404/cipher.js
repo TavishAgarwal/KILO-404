@@ -1,4 +1,4 @@
-// I-F5: straddling checkerboard + mod-10 one-time pad (no carry): the scheme numbers stations used.
+// F5: straddling checkerboard + mod-10 one-time pad (no carry): the scheme numbers stations used.
 // Unit-tested in test/cipher.test.js (round trip encode -> decode === input).
 
 /** Seeded PRNG (mulberry32). Same seed -> same pad, so the same typo gives the same broadcast. */

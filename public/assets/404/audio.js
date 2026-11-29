@@ -1,4 +1,4 @@
-// I-F7: sound is OFF until the user clicks. No AudioContext exists before that click.
+// F7: sound is OFF until the user clicks. No AudioContext exists before that click.
 // Static bed: looped white noise through a bandpass; it fades as the dial locks onto a station.
 // Interval signal: a short sine melody unique to this URL, repeated every 9 s while sound is on.
 import { t } from './i18n.js';

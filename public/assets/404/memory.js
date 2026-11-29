@@ -1,4 +1,4 @@
-// I-F12: visit memory in localStorage (this device only, never sent anywhere).
+// F12: visit memory in localStorage (this device only, never sent anywhere).
 const KEY = 'kilo404.v1';
 
 export function loadMemory() {

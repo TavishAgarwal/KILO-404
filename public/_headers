@@ -1,0 +1,7 @@
+# Security headers for every static response (Cloudflare Workers static assets).
+# src/worker.js sends the same CSP on the 404s it builds itself; test/headers.test.js keeps them equal.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

@@ -1,4 +1,4 @@
-// Acceptance cases from IDEA.md I-F3. Run: npm test (node:test, no dependencies).
+// Acceptance cases from docs/SPEC.md F3. Run: npm test (node:test, no dependencies).
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizePath, bestMatches, distance } from '../public/assets/404/matcher.js';

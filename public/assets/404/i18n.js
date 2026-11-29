@@ -1,4 +1,4 @@
-// I-F13: EN / HI / ES "sidebands". Every visible string of the 404 lives here.
+// F13: EN / HI / ES "sidebands". Every visible string of the 404 lives here.
 export const LANGS = { en: 'EN', hi: 'हिन्दी', es: 'ES' };
 
 const STRINGS = {
@@ -12,6 +12,7 @@ const STRINGS = {
     receiver: 'Receiver',
     forListener: 'FOR THE LISTENER AT',
     rattle: 'Something rattles inside the receiver… (press P)',
+    lamp: 'Incoming transmission · Decode it',
     broadcastIntro: 'This station has been broadcasting your missing address since it vanished. The numbers below are your page, in code.',
     broadcastStatus: 'Broadcast received: {n} groups of five digits, in {b} block(s).',
     yourFreq: 'Your page · dead air',
@@ -58,6 +59,7 @@ const STRINGS = {
     receiver: 'रिसीवर',
     forListener: 'श्रोता के लिए, पता:',
     rattle: 'रिसीवर के अंदर कुछ खड़खड़ा रहा है… (P दबाएँ)',
+    lamp: 'आने वाला प्रसारण · इसे डिकोड करें',
     broadcastIntro: 'जब से आपका पता गायब हुआ, यह स्टेशन उसे प्रसारित कर रहा है। नीचे के अंक आपका पेज हैं, कोड में।',
     broadcastStatus: 'प्रसारण मिला: पाँच अंकों के {n} समूह, {b} ब्लॉक में।',
     yourFreq: 'आपका पेज · मौन',
@@ -104,6 +106,7 @@ const STRINGS = {
     receiver: 'Receptor',
     forListener: 'PARA EL OYENTE EN',
     rattle: 'Algo suena dentro del receptor… (pulsa P)',
+    lamp: 'Transmisión entrante · Descifrarla',
     broadcastIntro: 'Esta estación emite tu dirección perdida desde que desapareció. Los números de abajo son tu página, en clave.',
     broadcastStatus: 'Emisión recibida: {n} grupos de cinco cifras, en {b} bloque(s).',
     yourFreq: 'Tu página · silencio',

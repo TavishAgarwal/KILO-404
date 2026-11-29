@@ -1,4 +1,4 @@
-// I-F3: fuzzy route matcher. Pure functions, unit-tested in test/matcher.test.js.
+// F3: fuzzy route matcher. Pure functions, unit-tested in test/matcher.test.js.
 // Segment-wise weighted Damerau-Levenshtein (QWERTY-adjacent substitutions are cheaper),
 // plus a token-overlap bonus and a confidence threshold. Never auto-redirect: that would lose the 404.
 

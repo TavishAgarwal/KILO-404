@@ -60,6 +60,15 @@ h3 { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(
 .tuned { min-height:1.5em; font-size:.9rem; margin:.5rem 0 0; }
 .controls { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem; }
 
+.signal-slot { min-height:3.2rem; }
+.memory { min-height:2.6rem; }
+.langs { min-height:2rem; }
+.lamp-wrap { margin:.75rem 0 0; }
+.lamp { display:inline-flex; align-items:center; gap:.5rem; font:inherit; font-size:.9rem; letter-spacing:.06em; text-transform:uppercase; color:#1a0d07; background:#ffcf7b; border:2px solid #ffcf7b; border-radius:4px; padding:.5rem .8rem; cursor:pointer; }
+.lamp[hidden] { display:none; }
+.lamp:hover { background:#ffe0a6; }
+.lamp:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+.lamp-dot { width:.7rem; height:.7rem; border-radius:50%; background:#ff5c61; box-shadow:0 0 6px #ff5c61; }
 .rattle-wrap { margin:.75rem 0 0; font-size:.85rem; }
 .rattle { color:#ffcf7b; }
 .panel { border:1px dashed var(--edge); padding:1rem; }
@@ -93,6 +102,8 @@ h3 { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(
 .foot { max-width:46rem; margin:0 auto; padding:1.5rem 1rem 2rem; font-size:.8rem; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .lamp-dot { animation:lamp 1.2s ease-in-out infinite; }
+  @keyframes lamp { 50% { opacity:.25; box-shadow:none; } }
   .freq { animation:drift 7s ease-in-out infinite; }
   @keyframes drift { 50% { text-shadow:0 0 12px #9dff7a88; opacity:.93; } }
   .needle { transition:left .08s linear; }

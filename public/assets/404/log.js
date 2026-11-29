@@ -1,11 +1,13 @@
-// I-F8: intercept log (guestbook of the lost). GET/POST /api/intercepts.
+// F8: intercept log (guestbook of the lost). GET/POST /api/intercepts.
 // Offline or API down: a calm "carrier lost" line and no console error. Text is set with textContent only.
 import { t, presetCount } from './i18n.js';
+import { SLOT_MAX } from './limits.js';
 
 export function initLog({ list, form, status, path, getLang }) {
   let items = null; // null = unreachable
   const preset = form.querySelector('#preset');
   const slot = form.querySelector('#slot');
+  slot.maxLength = SLOT_MAX;
 
   const noteText = (it, lang) => {
     const p = t(lang, 'presets')[it.preset] ?? '';

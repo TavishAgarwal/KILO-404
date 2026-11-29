@@ -10,9 +10,12 @@
     "db:init": "wrangler d1 migrations apply kilo404 --remote",
     "test": "node --test test/",
     "gate": "bash scripts/gate.sh",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "wrangler": "^4.36.0"
   }
 }

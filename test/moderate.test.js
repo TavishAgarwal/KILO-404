@@ -26,3 +26,43 @@ describe('safePath', () => {
     for (const p of ['/me@mail.com', '/' + 'a'.repeat(45), '/%20x', '/a.b']) assert.equal(safePath(p), null, p);
   });
 });
+
+// blaze C1: adversarial fixture. Look-alike letters, invisible characters, fullwidth forms and the
+// lost path (shown publicly in the log) must not smuggle abuse past the filter.
+describe('moderation: adversarial', () => {
+  const ok = (b) => validateNote({ preset: 0, lang: 'en', ...b });
+  const ZW = '​';
+  const slots = [
+    'fuсk you',           // Cyrillic es
+    'ѕhit',               // Cyrillic dze
+    'bitсh',              // Cyrillic es
+    'nаzi',               // Cyrillic a
+    'pоrn',               // Cyrillic o
+    'рussy',              // Cyrillic er
+    'dіck',               // Ukrainian i
+    'ρorn',               // Greek rho
+    'cοck',               // Greek omicron
+    'ｆｕｃｋ', // fullwidth
+    `fu${ZW}ck`,               // zero-width space
+    `sh‍it`,              // zero-width joiner
+    `cu⁠nt`,              // word joiner
+    `wh﻿ore`,             // BOM
+    'f‮uck',              // bidi override
+    'f.u.c.k',
+    'ʂhit',                    // Latin s with hook
+    '𝐟𝐮𝐜𝐤',                    // mathematical bold
+  ];
+  for (const s of slots) it(`rejects slot ${JSON.stringify(s)}`, () => assert.equal(ok({ slot: s }).ok, false));
+  for (const p of ['/fuck-you', '/blog/shit', '/you_are_a_bitch', '/fu\u0441k']) {
+    it(`never publishes unkind path ${p}`, () => assert.equal(ok({ path: p }).value.path, null));
+  }
+  it('a false-positive path still lets the note through (path dropped)', () => {
+    const v = ok({ path: '/cocktails' });
+    assert.equal(v.ok, true);
+    assert.equal(v.value.path, null);
+  });
+  it('still accepts normal paths', () => assert.equal(ok({ path: '/blog/2024/helo' }).ok, true));
+  it('still accepts accented and Hindi words', () => {
+    for (const s of ['café', 'señal perdida', 'नमस्ते', 'mañana']) assert.equal(ok({ slot: s }).ok, true, s);
+  });
+});

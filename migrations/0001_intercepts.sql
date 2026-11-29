@@ -1,4 +1,4 @@
--- Intercept log (guestbook of the lost). See IDEA.md I-F8.
+-- Intercept log (guestbook of the lost). See docs/SPEC.md F8.
 CREATE TABLE IF NOT EXISTS intercepts (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   path       TEXT,              -- only if it matches ^[a-z0-9/_-]{1,40}$, query dropped; else NULL

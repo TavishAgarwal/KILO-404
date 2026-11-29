@@ -1,4 +1,4 @@
-// I-F6: station dial. A real role="slider": arrows nudge 5 kHz (Shift: 50), PageUp/PageDown jump
+// F6: station dial. A real role="slider": arrows nudge 5 kHz (Shift: 50), PageUp/PageDown jump
 // stations, Home/End ends, Enter visits the tuned station. Signal strength = similarity to the typo.
 import { pathScore } from './matcher.js';
 import { t, stationTitle } from './i18n.js';

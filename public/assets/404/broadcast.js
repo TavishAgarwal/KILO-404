@@ -1,4 +1,4 @@
-// I-F4: URL -> broadcast. Deterministic per path: frequency, header, one block per path segment,
+// F4: URL -> broadcast. Deterministic per path: frequency, header, one block per path segment,
 // the encrypted message, its pad, and a short interval-signal melody.
 import { hash, prng, checkerboardEncode, padAdd, makePad, groups, sanitize } from './cipher.js';
 

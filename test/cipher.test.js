@@ -1,4 +1,4 @@
-// Acceptance cases from IDEA.md I-F4/I-F5. Run: npm test
+// Acceptance cases from docs/SPEC.md F4/F5. Run: npm test
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prng, hash, groups, checkerboardEncode, checkerboardDecode, padAdd, padSub, sanitize } from '../public/assets/404/cipher.js';
