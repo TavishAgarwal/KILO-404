@@ -35,7 +35,7 @@ const STRINGS = {
     tooFast: 'The transmitter is cooling down. Try again in a minute.',
     offline: "Carrier lost: you're offline too. This page was kept for you.",
     listener: "You're listener {cs}.",
-    welcomeBack: 'Welcome back, {cs}. Your last intercept {prev} is still in the log.',
+    welcomeBack: 'Welcome back, {cs}. Last time you were lost at {prev}.',
     chapter: [
       "Night operator's note: I read lost addresses out loud so they aren't alone. Someone should.",
       "Night operator's note: the kettle's on. Most lost signals find their way by morning.",
@@ -79,7 +79,7 @@ const STRINGS = {
     tooFast: 'ट्रांसमीटर ठंडा हो रहा है। एक मिनट बाद फिर कोशिश करें।',
     offline: 'कैरियर खो गया: आप भी ऑफ़लाइन हैं। यह पेज आपके लिए रखा गया था।',
     listener: 'आप श्रोता {cs} हैं।',
-    welcomeBack: 'फिर से स्वागत है, {cs}। आपका पिछला इंटरसेप्ट {prev} अभी भी लॉग में है।',
+    welcomeBack: 'फिर से स्वागत है, {cs}। पिछली बार आप {prev} पर भटके थे।',
     chapter: [
       'रात के ऑपरेटर का नोट: मैं खोए पते ज़ोर से पढ़ता हूँ ताकि वे अकेले न रहें। किसी को तो पढ़ना चाहिए।',
       'रात के ऑपरेटर का नोट: केतली चढ़ी है। ज़्यादातर खोए सिग्नल सुबह तक अपना रास्ता ढूँढ लेते हैं।',
@@ -123,7 +123,7 @@ const STRINGS = {
     tooFast: 'El transmisor se está enfriando. Inténtalo en un minuto.',
     offline: 'Portadora perdida: tú también estás sin conexión. Guardamos esta página para ti.',
     listener: 'Eres el oyente {cs}.',
-    welcomeBack: 'Bienvenido de nuevo, {cs}. Tu última interceptación {prev} sigue en el registro.',
+    welcomeBack: 'Bienvenido de nuevo, {cs}. La última vez te perdiste en {prev}.',
     chapter: [
       'Nota del operador nocturno: leo en voz alta las direcciones perdidas para que no estén solas. Alguien tiene que hacerlo.',
       'Nota del operador nocturno: la tetera está al fuego. Casi todas las señales perdidas encuentran el camino antes del amanecer.',
