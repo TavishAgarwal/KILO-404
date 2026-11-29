@@ -10,7 +10,7 @@ export function initLog({ list, form, status, path, getLang }) {
   const noteText = (it, lang) => {
     const p = t(lang, 'presets')[it.preset] ?? '';
     const s = (it.slot ?? '').trim();
-    return p.includes('___') ? p.replace('___', s || '…') : s ? `${p} ${s}` : p;
+    return p.includes('___') ? p.replace('___', s || '…') : s ? `${p} — ${s}` : p;
   };
 
   function render() {

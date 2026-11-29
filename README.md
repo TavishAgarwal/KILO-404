@@ -1,28 +1,67 @@
-# KILO-404
+# KILO-404 · the numbers station for lost pages
 
-**A numbers station that broadcasts your lost page.** Built for the [404 Hackathon](https://hax.baby/hack404/problem) (haX.baby), world **04-A Haunted · The Last Transmission**.
+**Every dead link is a station that went off air. We built the receiver.**
 
-Every dead link is a station that went off air. When you land on a missing page, Station Kilo-Four is already broadcasting it. Your broken URL is read out as coded five-digit groups, one block per path segment. Find the one-time pad hidden in the receiver's back panel and decrypt the message: it tells you where the page you wanted really is. If you don't want to play, the first thing on screen already says what broke and links you to the right page and to Home.
+Live: **https://kilo-404.kilo-404.workers.dev**. Try a page that doesn't exist:
+- [/logbok](https://kilo-404.kilo-404.workers.dev/logbok) (a typo, so the station finds the page you meant)
+- [/deep/lost/page](https://kilo-404.kilo-404.workers.dev/deep/lost/page) (nothing close, so it sends you home)
 
-**Live:** https://kilo-404.kilo-404.workers.dev · try a page that doesn't exist, like https://kilo-404.kilo-404.workers.dev/blog/2024/helo
+Built for the [404 Hackathon](https://hax.baby/hack404/problem) (haX.baby), world **04-A Haunted · The Last Transmission**.
 
-> Status: MVP deployed. Checklist: [TASKS.md](TASKS.md).
+![The KILO-404 receiver on /logbok: a plain banner offering The Logbook, then the station spelling the typo in the radio alphabet above its code groups](docs/receiver.jpg)
 
-## What's in the page
-- **Plain help first.** What broke, the most likely page you meant (fuzzy matching on every path segment), Home, and Back only if there is history.
-- **The broadcast.** Your broken path decides the frequency, the code groups (one block per path segment) and a short tune. The same typo always sounds the same.
-- **The secret.** Unscrew the receiver's back panel, find the one-time pad, apply it. The digits are a real straddling-checkerboard + mod-10 pad cipher, and the decoded message names the page you wanted.
-- **The dial.** Every real page is a station. The closer it is to your typo, the stronger its signal. Keyboard: arrows, Shift+arrows, PageUp/PageDown, Home/End, Enter.
-- **The intercept log.** A guestbook of the lost: leave a message for the next listener (a preset phrase plus up to 40 characters, moderated).
-- **It remembers.** Visit 2 welcomes you back by call sign. Visit 3 moves the operator's story on. After 3 different lost paths, a hidden station appears at the end of the dial.
-- **Sound with a mute** (off until you click), **three languages** (EN, हिन्दी, Español), **works offline**.
+## The idea
+
+Real numbers stations read groups of digits over shortwave to listeners nobody can see. When you land on a page that doesn't exist here, **Station Kilo-Four is already broadcasting it**:
+
+1. **Plain help first.** The top of the page says what broke, offers the page you most likely meant, and has Home and Back. Skip everything else and you still get home.
+2. **The station reads your typo back to you,** letter by letter in the radio alphabet (`/ghost` → `STROKE · GOLF · HOTEL · OSCAR · SIERRA · TANGO`). Then come five-digit code groups, one block per path segment. Your broken path sets the frequency, the code and a short tune, so `/ghost` and `/deep/lost/page` look and sound different, and the same typo always sounds the same.
+3. **The secret.** Something rattles inside the receiver. Unscrew the back panel (or press **P**) to find a one-time pad. Apply it, and the digits decrypt into a message from the night operator: **the address of the page you were looking for.** The helpful answer *is* the hidden reward.
+4. **The dial.** Every real page is a station. The closer it is to what you typed, the stronger its signal.
+5. **The intercept log.** A guestbook of the lost: leave a short, kind message for the next listener.
+6. **It remembers you.** On the second visit the station welcomes you back by call sign. On the third, the operator's story moves on. After three different lost addresses, a hidden station appears at the far end of the dial.
+
+Also: sound with a visible mute (off until you click), three languages (English, हिन्दी, Español), and it works offline.
+
+![The back panel after applying the pad: digit-by-digit subtraction and the decoded message pointing to /logbook](docs/decoded.jpg)
+
+## How the cipher works
+
+The cipher is real, implemented from scratch in [`cipher.js`](public/assets/404/cipher.js):
+- A **straddling checkerboard** turns the message into digits. The 7 most frequent letters take one digit; everything else takes two, behind the blank columns 2, 5 and 8.
+- A **one-time pad**, seeded from your broken path, is added digit by digit **mod 10 without carrying**, the way paper pads were used.
+- Decoding subtracts the pad and reads the board backwards. Tests prove the round trip for 1,000 random strings.
+
+## A true HTTP 404
+
+```
+$ curl -I https://kilo-404.kilo-404.workers.dev/ghost
+HTTP/2 404
+content-type: text/html
+
+$ curl -I https://kilo-404.kilo-404.workers.dev/deep/lost/page
+HTTP/2 404
+```
+
+- [`wrangler.jsonc`](wrangler.jsonc) sets `assets.not_found_handling: "404-page"`. Any path that matches no file gets [`public/404.html`](public/404.html) **with status 404**, at any depth ([Cloudflare docs](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)). No redirects and no SPA catch-all.
+- Only `/api/*` runs Worker code, and unknown API routes return the same page with 404.
+- Offline, the service worker answers with the cached page and keeps `status: 404`.
+- `npm run gate -- <url>` checks 9 paths: 6 invented (shallow, nested, with a query string, under `/api`) must return 404, and 3 real ones must return 200.
+
+## Accessibility and performance
+- The banner comes first. Tab order: Skip to Home → best match → Home → Back → All stations.
+- The dial is a real `role="slider"`: arrows (Shift for big steps), PageUp/PageDown between stations, Home/End, Enter to visit. It announces values like "7.550 megahertz, The Logbook, strong signal".
+- Screws, pad and buttons are native buttons; results go to `role="status"` regions. The radio-alphabet line is read as the plain path for screen readers.
+- `prefers-reduced-motion` stops all drift, typing and wobble, and decoding becomes instant.
+- Every text color pair passes WCAG AA (lowest 5.27:1).
+- No framework, no images in the page, no web fonts, no audio files. The whole 404 page (HTML, CSS, JS) is about 21 KB gzipped.
 
 ## Stack
-- Static site in `public/`, no framework, no runtime dependencies, no build step except `sitemap.json`.
-- Cloudflare Workers with static assets. A small Worker (`src/worker.js`) serves only `/api/*`.
-- Cloudflare D1 for the intercept log. Moderation in `src/moderate.js` (word-level blocklist with leetspeak folding, no links, no contacts, honeypot, 1 post per minute per hashed IP).
-- Web Audio (procedural, no audio files), speechSynthesis (optional), a service worker for offline use.
-- Tests use Node's built-in `node:test` (Node 20+).
+- Static site in `public/`, no runtime dependencies.
+- Cloudflare Workers static assets + a small Worker ([`src/worker.js`](src/worker.js)) for `/api/intercepts`, backed by Cloudflare D1.
+- Moderation ([`src/moderate.js`](src/moderate.js)): mostly preset phrases, plus a 40-character free slot that rejects links, contacts, HTML and a word-level blocklist with leetspeak folding. One post per minute per daily-salted IP hash. Only short, plain paths are stored; query strings never are.
+- Web Audio (generated in the browser), optional speechSynthesis, a service worker.
+- Tests: Node's built-in `node:test`, 53 tests (matcher, cipher, broadcast, moderation).
 
 ## Run locally (no install needed)
 ```bash
@@ -31,60 +70,35 @@ npm test
 ```bash
 npm run serve
 ```
-`npm run serve` starts `scripts/serve.mjs` on http://localhost:8787. It copies Cloudflare's behavior: real files return 200, any miss returns `404.html` with status 404, and `/api/intercepts` is kept in memory.
+`npm run serve` starts http://localhost:8787 and mimics Cloudflare: real files return 200, misses return `404.html` with status 404, and the guestbook is kept in memory.
 
-## Deploy to Cloudflare
+## Deploy
 ```bash
-npm install
-```
-```bash
-npx wrangler login
+npm install && npx wrangler login
 ```
 ```bash
 npx wrangler d1 create kilo404
 ```
-Paste the printed `database_id` into `wrangler.jsonc`, then:
+Put the `database_id` in `wrangler.jsonc`, then:
 ```bash
-npx wrangler d1 migrations apply kilo404 --remote
+npx wrangler d1 migrations apply kilo404 --remote && npm run deploy
 ```
 ```bash
-npx wrangler secret put IP_HASH_SALT
+npm run gate -- https://YOUR-WORKER.workers.dev
 ```
-```bash
-npm run deploy
-```
-```bash
-npm run gate -- https://kilo-404.YOUR-SUBDOMAIN.workers.dev
-```
-
-## How the 404 works (true HTTP 404)
-- `wrangler.jsonc` sets `assets.not_found_handling: "404-page"`. Any path that matches no file gets the nearest `public/404.html` **with status 404**, at any depth ([Cloudflare docs](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)).
-- No redirects, no SPA catch-all. The 404 page uses absolute asset URLs, so it renders the same at `/ghost` and `/deep/lost/page`.
-- `run_worker_first: ["/api/*"]` sends only API calls to the Worker, and unknown `/api/*` routes return 404 too.
-- Offline, the service worker answers navigations with the cached page and `status: 404`.
-
-Check it yourself:
-```bash
-curl -I https://YOUR-HOST/this-route-does-not-exist
-```
-```bash
-npm run gate -- https://YOUR-HOST
-```
-Expect `404` for invented shallow and nested paths, and `200` for `/` and assets.
-
-## Accessibility
-- Plain-language banner first.
-- First tab stops: the best match, then Home.
-- The dial is a keyboard `role="slider"` and the transcript is a `role="log"`.
-- `prefers-reduced-motion` gives a static receiver with an instant decode.
-- Sound stays off until you click.
-- Tested at 360px.
 
 ## AI disclosure
-- TODO: list every AI tool used and what it assisted with, before submitting. For example: Claude (Claude Code), which planned the idea and generated this scaffold.
+- **Claude (Anthropic), in Claude Code:**
+  - researched existing 404 pages and techniques
+  - proposed and compared concepts, then chose the numbers-station direction
+  - wrote the code, tests, styles, copy and the Hindi and Spanish translations
+  - ran the local and live checks
+  - set up the deploy scripts
+- **Tavish Agarwal:** picked the world and the idea, directed and reviewed the work, tested it, and handled the accounts and deployment.
+
+<!-- Add any other AI tool you used here (or remove this line). -->
 
 ## Credits
-- No third-party code, fonts, images or audio. Sounds are generated in the browser.
-- Palette from the hax.baby Haunted world brief.
-- The cipher scheme (straddling checkerboard + one-time pad) is a historical technique, implemented from scratch.
-- Station lore, call signs and copy are original.
+- No third-party code, fonts, images or audio. All sounds are generated in the browser.
+- Palette from the hax.baby Haunted world brief. Station names, call signs, story and copy are original.
+- Straddling checkerboard and one-time pad: historical techniques, implemented from scratch.
