@@ -100,15 +100,18 @@ npm run gate -- https://YOUR-WORKER.workers.dev
 ```
 
 ## AI disclosure
-- **Claude (Anthropic), in Claude Code:**
+- **Claude (Anthropic), in Claude Code with the WOZCODE plugin:**
   - researched existing 404 pages and techniques
   - proposed and compared concepts, then chose the numbers-station direction
   - wrote the code, tests, styles, copy and the Hindi and Spanish translations
   - ran the local and live checks
-  - set up the deploy scripts
-- **Tavish Agarwal:** picked the world and the idea, directed and reviewed the work, tested it, and handled the accounts and deployment.
+  - reviewed the project with AI sub-agents
+  - set up the deploy scripts and ran the approved deploys
+  - drafted the submission text and the walkthrough video (rendered with Remotion)
+- **ElevenLabs (elevenlabs.io):** AI voiceover in the walkthrough video only (voice "Roger").
+- No AI-generated images or music, and no AI voice in the site itself.
+- **Tavish Agarwal:** set the goal, chose the direction, made the decisions, approved each deployment, and handled the accounts, sign-in and submission.
 
-<!-- Add any other AI tool you used here (or remove this line). -->
 
 ## Credits
 - No third-party code, fonts, images or audio. All sounds are generated in the browser.

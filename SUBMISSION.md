@@ -1,37 +1,50 @@
-# Submission kit: KILO-404 (404 Hackathon, haX.baby)
+# Submission: KILO-404 (404 Hackathon, haX.baby)
 
-Paste these into the haX.baby workspace. Submissions open 30 Nov 05:17 IST and close at 17:17 IST.
+## Project title
+```
+KILO-404: a radio station for pages that don't exist
+```
 
-## Links
-- Live site: https://kilo-404.kilo-404.workers.dev
-- Verified 404 (shallow): https://kilo-404.kilo-404.workers.dev/logbok
-- Verified 404 (nested): https://kilo-404.kilo-404.workers.dev/deep/lost/page
-- Repository: https://github.com/TavishAgarwal/KILO-404
+## What did you build, and how?
+```
+I picked the Haunted world, The Last Transmission.
 
-## World
-04-A Haunted · The Last Transmission
+KILO-404 treats a dead link as a radio station that went off air, and the 404 page is the receiver. Numbers stations always creeped me out a little: a voice reading digits to somebody, and you never find out who. Here the digits are for you.
 
-## Project story (about 170 words)
-Every dead link is a station that went off air. We built the receiver.
+Say you type /operater. The page tells you it doesn't exist and suggests The Operator, with a Home button next to it. You can leave right there. If you stay, the station spells your typo back in the radio alphabet and sends it as groups of five digits. After a few seconds a lamp comes on. Click it (or press P, or undo the four screws on the back panel) and you get a one-time pad. The digits decode one group at a time into a message that names the page you were looking for. So the secret is also the directions home.
 
-KILO-404 is a shortwave numbers station that broadcasts pages that don't exist. Land on a missing address and the top of the page tells you, in plain words, what broke and where you probably meant to go. Below it, Station Kilo-Four is already on air: it spells your typo back to you in the radio alphabet, then reads it out as five-digit code groups. Your broken path sets the frequency, the code and a little tune, so no two wrong turns sound the same.
+There's a dial where every real page is a station. Each wrong address gets its own tune, but sound stays off until you turn it on. You can leave a short note for the next lost person. It works in English, Hindi and Spanish, remembers you if you come back, and loads offline once you've visited.
 
-If you're curious, something rattles inside the receiver. Unscrew the back panel and you'll find a one-time pad. Apply it and the code decrypts, using a real straddling checkerboard and mod-10 pad, into a note from the night operator: the address you were looking for. The helpful answer is the secret.
+It's plain HTML, CSS and JavaScript with no framework, hosted on Cloudflare Workers. Missing paths return a real 404 at any depth. The guestbook is a small Worker with a D1 database and a word filter. The cipher is a straddling checkerboard plus a one-time pad, worked out from the URL, so it's a puzzle and not real security. Tests: 88 unit and 19 browser. Axe found no serious issues, and Lighthouse gave accessibility 100 on mobile in a local run.
 
-The dial treats every real page as a station; the closer it is to your typo, the stronger the signal. Lost visitors can leave a kind message for the next listener. The station remembers you, speaks three languages, and keeps working offline.
+No third-party art, fonts or sound in the site. Dev tools: Wrangler, Playwright, axe-core, Lighthouse. The video was made in Remotion with an AI voice from ElevenLabs (elevenlabs.io).
+```
 
-## AI disclosure (short version)
-Claude (Anthropic) in Claude Code: research, concept comparison, code, tests, copy, Hindi/Spanish translations, verification and deploy scripts. Human: direction, decisions, review, testing, accounts and deployment. No third-party assets. Full version in the README.
+## Live site URL
+```
+https://kilo-404.kilo-404.workers.dev
+```
 
-## 60-second video script
-- 0:00–0:10: type `/logbok`, open DevTools → Network → Doc and show **404**.
-- 0:10–0:20: the banner offers The Logbook. Point out Home and Back.
-- 0:20–0:40: turn Sound on, show the radio-alphabet line, press **P**, Apply pad, and let the message type out.
-- 0:40–0:50: go to `/deep/lost/page`: three code blocks, a different tune, and the decoded message says go home.
-- 0:50–1:00: Tab to the dial, use arrows and PageUp, switch to हिन्दी, then open Home in a fresh tab.
+## A broken link that shows your 404
+```
+https://kilo-404.kilo-404.workers.dev/operater
+```
 
-## Final checks before pressing submit
-- [ ] `npm run gate -- https://kilo-404.kilo-404.workers.dev` prints 9 PASS.
-- [ ] Two invented URLs in a fresh browser window: both show the receiver, and DevTools Doc shows 404.
-- [ ] Home works from a fresh tab with no history.
-- [ ] The README AI disclosure lists every tool you used.
+## Public repository
+```
+https://github.com/TavishAgarwal/KILO-404
+```
+
+## 60-second video (optional)
+```
+https://youtu.be/5C6-Uv8G6AU
+```
+
+## AI tools used, and what for
+```
+Claude, in Claude Code with the WOZCODE plugin, did most of the building. It researched other 404 pages, compared ideas with me, wrote the code, tests, styling and copy, translated the Hindi and Spanish, reviewed the project (including with AI sub-agents), ran the checks and the deploys I approved, and drafted and edited these answers. It also made the video in Remotion.
+
+ElevenLabs made the voiceover in the video (voice: Roger). The site has no AI voice, and there are no AI-generated images or music.
+
+I set the goal, picked the direction, made the decisions, approved the deploys, and handled the accounts and submission.
+```
